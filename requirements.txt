@@ -1,0 +1,27 @@
+# Flask web framework
+flask==2.3.3
+flask-socketio==5.3.4
+python-socketio==5.9.0
+
+# Async support
+eventlet==0.33.3
+gevent==23.9.1
+
+# Data processing
+numpy==1.24.3
+scipy==1.11.2
+
+# GStreamer Python bindings for DeepStream
+PyGObject==3.44.1
+
+# ROS Python bindings
+# Note: rclpy is usually installed via apt (ros-humble-rclpy)
+# We don't list it here to avoid pip install errors
+
+# Optional: Livox SDK Python bindings
+# Note: Install Livox SDK separately from https://github.com/Livox-SDK/Livox-SDK
+
+# Utilities
+python-dotenv==1.0.0
+
+

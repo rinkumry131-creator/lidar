@@ -1,0 +1,206 @@
+:root {
+    --bg-color: #050505;
+    --panel-bg: rgba(10, 15, 20, 0.85);
+    --primary-color: #00f3ff; /* Cyan/Neon Blue */
+    --secondary-color: #ff0055; /* Neon Red/Pink */
+    --text-color: #e0e0e0;
+    --text-dim: #888;
+    --border-color: rgba(0, 243, 255, 0.3);
+    --font-main: 'Roboto', sans-serif;
+    --font-hud: 'Orbitron', sans-serif;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--bg-color);
+    font-family: var(--font-main);
+    color: var(--text-color);
+}
+
+.app-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+#canvas-container {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* HUD Header */
+.hud-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+    z-index: 10;
+    pointer-events: none; /* Let clicks pass through */
+}
+
+.logo {
+    font-family: var(--font-hud);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo .version {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 5px;
+}
+
+.system-status {
+    display: flex;
+    gap: 20px;
+    font-family: var(--font-hud);
+    font-size: 12px;
+}
+
+.status-item .label {
+    color: var(--text-dim);
+}
+
+.status-item .value {
+    font-weight: bold;
+}
+
+.text-green { color: #00ff88; text-shadow: 0 0 5px #00ff88; }
+
+/* HUD Overlay */
+.hud-overlay {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 60px);
+    pointer-events: none;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.panel {
+    width: 300px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-radius: 5px;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+}
+
+.panel h3 {
+    font-family: var(--font-hud);
+    font-size: 14px;
+    color: var(--primary-color);
+    margin: 0 0 5px 0;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+/* Buttons */
+.hud-btn {
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid var(--border-color);
+    color: var(--primary-color);
+    padding: 10px;
+    font-family: var(--font-hud);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.hud-btn:hover {
+    background: rgba(0, 243, 255, 0.3);
+    box-shadow: 0 0 10px var(--primary-color);
+}
+
+.hud-btn.active {
+    background: var(--primary-color);
+    color: #000;
+    font-weight: bold;
+    box-shadow: 0 0 15px var(--primary-color);
+}
+
+.hud-btn.primary {
+    background: var(--primary-color);
+    color: #000;
+    font-weight: bold;
+}
+
+/* Inputs */
+.input-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.input-group label {
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+.input-group input {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-color);
+    color: var(--primary-color);
+    width: 80px;
+    padding: 5px;
+    font-family: var(--font-hud);
+    text-align: right;
+}
+
+/* Info Box */
+.info-box {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--text-dim);
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.info-box.hidden {
+    display: none;
+}
+
+.info-box .row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.info-box .value {
+    font-family: var(--font-hud);
+    color: var(--primary-color);
+}
+
+.info-box .value.small {
+    font-size: 10px;
+    word-break: break-all;
+}

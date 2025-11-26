@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livox LiDAR Visualization | AMZ Lidar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <!-- OrbitControls -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header / HUD Top -->
+        <header class="hud-header">
+            <div class="logo">
+                <span class="icon">⦿</span> AMZ LIDAR <span class="version">v1.0</span>
+            </div>
+            <div class="system-status">
+                <div class="status-item">
+                    <span class="label">SYSTEM:</span> <span class="value text-green">ONLINE</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">LIDAR:</span> <span class="value text-green">CONNECTED</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">FPS:</span> <span class="value" id="fps-counter">60</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Viewport -->
+        <div id="canvas-container"></div>
+
+        <!-- Overlay Controls -->
+        <div class="hud-overlay">
+            <!-- Left Panel: View Modes -->
+            <div class="panel left-panel">
+                <h3>VIEW MODES</h3>
+                <div class="mode-selector">
+                    <button class="hud-btn active" onclick="setMode('raw')" id="btn-raw">
+                        <span class="btn-icon">∷</span> RAW POINT CLOUD
+                    </button>
+                    <button class="hud-btn" onclick="setMode('processed')" id="btn-processed">
+                        <span class="btn-icon">☐</span> PROCESSED OBJECTS
+                    </button>
+                </div>
+                
+                <h3>MEASUREMENT TOOLS</h3>
+                <div class="tools-selector">
+                    <button class="hud-btn" onclick="toggleTool('distance')" id="btn-dist">
+                        <span class="btn-icon">📏</span> POINT TO POINT
+                    </button>
+                    <button class="hud-btn" onclick="toggleTool('vertex')" id="btn-vertex">
+                        <span class="btn-icon">📐</span> VERTEX TO VERTEX
+                    </button>
+                    <button class="hud-btn" onclick="clearMeasurements()">
+                        <span class="btn-icon">❌</span> CLEAR
+                    </button>
+                </div>
+                
+                <div id="measurement-result" class="info-box hidden">
+                    <span class="label">DISTANCE:</span>
+                    <span class="value" id="dist-value">0.00 m</span>
+                </div>
+            </div>
+
+            <!-- Right Panel: Calibration & Robot -->
+            <div class="panel right-panel">
+                <h3>CALIBRATION</h3>
+                <div class="input-group">
+                    <label>X Offset (m)</label>
+                    <input type="number" id="cal-x" value="0.0" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Y Offset (m)</label>
+                    <input type="number" id="cal-y" value="0.0" step="0.1">
+                </div>
+                <div class="input-group">
+                    <label>Z Offset (m)</label>
+                    <input type="number" id="cal-z" value="0.0" step="0.1">
+                </div>
+                <button class="hud-btn primary" onclick="updateCalibration()">APPLY ZERO POS</button>
+
+                <h3>ROBOT INTEGRATION</h3>
+                <div class="info-box">
+                    <div class="row">
+                        <span class="label">TARGET:</span>
+                        <span class="value" id="robot-target">NONE</span>
+                    </div>
+                    <div class="row">
+                        <span class="label">PLC DATA:</span>
+                        <span class="value small" id="plc-string">WAITING...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/visualizer.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
